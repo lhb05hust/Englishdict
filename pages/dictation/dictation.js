@@ -359,7 +359,7 @@ Page({
         }
         const oldVal = this.data.addInput || '';
         const merged = oldVal ? (oldVal + '\n' + clipText) : clipText;
-        const input = merged.slice(0, 150);
+        const input = merged.slice(0, 450);
         const { valid, skipped } = this.parseInput(input);
         this.setData({ addInput: input, parsedWords: valid, skippedCount: skipped });
       },

@@ -262,14 +262,14 @@
         placeholder-class="modal-placeholder"
         value="{{addInput}}"
         bindinput="onAddInputChange"
-        maxlength="150"
+        maxlength="450"
         auto-height="{{false}}"
         adjust-position="{{false}}"
         bindfocus="onTextareaFocus"
         bindblur="onTextareaBlur"
       ></textarea>
       <view class="char-counter-row">
-        <text class="char-counter {{addInput.length >= 140 ? 'char-counter-warn' : ''}}">{{addInput.length}}/150</text>
+        <text class="char-counter {{addInput.length >= 430 ? 'char-counter-warn' : ''}}">{{addInput.length}}/450</text>
       </view>
       <view class="modal-preview">
         <text class="preview-label" wx:if="{{addInput.length === 0}}">等待输入...</text>
