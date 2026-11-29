@@ -75,6 +75,7 @@ Page({
     });
 
     const sysInfo = wx.getSystemInfoSync();
+    this._windowWidth = sysInfo.windowWidth;   // 新增：缓存窗口宽度
     this.setData({
       isNotFullScreen: (sysInfo.screenHeight / sysInfo.screenWidth) < 1.8,
     });
@@ -141,14 +142,29 @@ getDisplayRects() {
   }).exec();
 },
 
+  // rpxToPx(rpx) {
+  //   const windowInfo = wx.getWindowInfo();
+  //   return rpx * (windowInfo.windowWidth / 750);
+  // },
+
+  // pxToRpx(px) {
+  //   const windowInfo = wx.getWindowInfo();
+  //   return px * (750 / windowInfo.windowWidth);
+  // },
+  _getWindowWidth() {
+    // 兜底：正常 onLoad 已缓存，这里最多只会执行一次
+    if (!this._windowWidth) {
+      this._windowWidth = wx.getWindowInfo().windowWidth;
+    }
+    return this._windowWidth;
+  },
+
   rpxToPx(rpx) {
-    const windowInfo = wx.getWindowInfo();
-    return rpx * (windowInfo.windowWidth / 750);
+    return rpx * (this._getWindowWidth() / 750);
   },
 
   pxToRpx(px) {
-    const windowInfo = wx.getWindowInfo();
-    return px * (750 / windowInfo.windowWidth);
+    return px * (750 / this._getWindowWidth());
   },
 
   // 设置裁剪初始位置
