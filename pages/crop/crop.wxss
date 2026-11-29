@@ -112,6 +112,7 @@ page {
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
+  max-height: calc(100vh - 436rpx); 
 }
 
 /* 图片等比填充 */

@@ -18,8 +18,14 @@ page {
 .camera-wrapper {
   background: #000;
   overflow: hidden;
-  flex-shrink: 0;
+  flex-shrink: 1;
   border-radius: 16rpx;
+}
+.container:not(.not-full-screen) .camera-wrapper {
+  max-height: calc(100vh - 560rpx);
+}
+.not-full-screen .camera-wrapper {
+  max-height: calc(100vh - 430rpx);
 }
 
 .camera-view {
