@@ -1,12 +1,14 @@
 page {
   background-color: #f5faff;
+  height: 100vh; /*锁死页面高度 */
+  overflow: hidden; /*禁止页面上下滚动 */
 }
 
 .page {
-  min-height: 100vh;
+  height: 100vh; /* 把 min-height 改成 height */
   display: flex;
   flex-direction: column;
-  padding: 40rpx 32rpx 320rpx;
+  padding: 40rpx 32rpx 0; /* 把原来底部的 320rpx 改成 0 */
   box-sizing: border-box;
 }
 
@@ -73,7 +75,7 @@ page {
 /* ============================================================ */
 .word-card {
   flex: 1;
-  min-height: 360rpx;
+  min-height: 200rpx;
   background: #dbeafe;
   border: none;
   border-radius: 24rpx;
@@ -253,14 +255,12 @@ page {
 
 /* ========== 底部固定区域：对齐浅蓝主题 ========== */
 .footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  margin: 0 -32rpx; /* 用负边距抵消 .page 的左右 padding，让背景撑满全屏 */
   padding: 24rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
   background: linear-gradient(to top, #f5faff 70%, rgba(245, 250, 255, 0));
   box-sizing: border-box;
   z-index: 99;
+  flex-shrink: 0; /* 告诉 Flex 布局，底部的按钮决不允许被压缩 */
 }
 
 .footer-hint {
